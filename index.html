@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đấu trường Vibe Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2140;--paper:#FFF6E5;--pink:#FF7AA8;--mint:#5ED6B0;--blue:#6BB6FF;--yel:#FFD23F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--paper);background-image:radial-gradient(#E9D9B8 1.6px,transparent 1.7px);background-size:22px 22px;font-family:'Patrick Hand',cursive;font-size:19px;color:var(--ink)}
+.hf{font-family:'Baloo 2',sans-serif}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0;line-height:1.1}
+h1{font-weight:800;font-size:clamp(34px,6vw,52px)}
+h2{font-weight:700;font-size:24px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 40px;background:#fff;border-bottom:3px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nl{display:flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;font-size:19px;text-decoration:none}
+.nl.on{background:var(--yel)}
+.nl:hover,.pop:hover{transform:translate(-2px,-2px)}
+main{max-width:1160px;margin:0 auto;padding:36px 40px 48px;display:flex;flex-direction:column;gap:28px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px 26px 18px 28px/26px 18px 28px 20px;box-shadow:5px 5px 0 var(--ink);padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.card.b{border-radius:26px 18px 28px 20px/18px 28px 20px 26px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pill{align-self:flex-start;display:inline-block;border:2.5px solid var(--ink);border-radius:999px;padding:1px 14px;font-size:18px}
+.stepn{width:34px;height:34px;border-radius:50%;background:var(--yel);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;flex:none}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;background:#fff;border:3px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.bigbtn{flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:12px 18px;border:3px solid var(--ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+.bigbtn b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1.1;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;background:var(--yel);border:3px solid var(--ink);border-radius:16px 22px 14px 24px/22px 14px 24px 16px;box-shadow:4px 4px 0 var(--ink);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn[disabled]{opacity:.5;cursor:default}
+.in,.ta{width:100%;padding:0 16px;background:var(--paper);border:3px dashed var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;font-size:20px}
+.in{min-height:54px}
+.ta{padding:12px 16px;border-radius:18px 12px 20px 14px/12px 20px 14px 18px;resize:vertical}
+label.lb{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:21px}
+.strip{display:flex;align-items:center;gap:10px;padding:10px 14px;border:3px dashed var(--ink);border-radius:16px;background:#fff;font-size:18px;line-height:1.25}
+.strip.err{background:#FFD6D6}
+.banner{padding:12px 16px;background:#FFD6D6;border:3px solid var(--ink);border-radius:14px;font-size:19px}
+.vcard{flex:1 1 230px;max-width:330px;min-width:0;position:relative;display:flex;flex-direction:column;gap:12px;padding:14px;background:#fff;border:3px solid var(--ink);border-radius:20px 26px 18px 28px/26px 18px 28px 20px;box-shadow:4px 4px 0 var(--ink)}
+.vcard.voted{background:#FFE98A;border-width:4px;box-shadow:6px 6px 0 var(--pink);transform:rotate(-1deg)}
+.badge{position:absolute;top:-16px;right:-10px;width:40px;height:40px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.votebtn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;background:var(--yel);border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px}
+.votebtn.on{background:var(--ink);color:var(--yel)}
+.xem{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;font-size:19px;text-decoration:none}
+.send{align-self:flex-end;min-height:44px;padding:0 16px;background:var(--mint);border:2.5px solid var(--ink);border-radius:12px;font-size:18px}
+.dash{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2.5px dashed var(--ink)}
+.bar{flex:1;min-width:0;height:22px;background:var(--paper);border:2.5px solid var(--ink);border-radius:11px;overflow:hidden}
+.bar>i{display:block;height:100%;border-right:2.5px solid var(--ink)}
+.wall{display:flex;flex-direction:column;gap:20px;background:#fff;border:3px dashed var(--ink);border-radius:24px;padding:24px}
+.note{position:relative;flex:1 1 230px;max-width:300px;min-width:0;display:flex;flex-direction:column;gap:10px;border:2.5px solid var(--ink);border-radius:6px 6px 14px 6px;box-shadow:4px 4px 0 var(--ink);padding:22px 16px 14px}
+.tape{position:absolute;top:-12px;left:50%;margin-left:-32px;width:64px;height:22px;background:rgba(255,210,63,.85);border:2px solid var(--ink);transform:rotate(-3deg)}
+.trash{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;padding:0 10px;background:#FF5A5F;color:#fff;border:2.5px solid var(--ink);border-radius:12px;font-size:16px;box-shadow:2px 2px 0 var(--ink)}
+.trash.arm{background:#D62839;padding:0 12px}
+.mini{background:transparent;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;font-size:15px}
+.gline{height:14px;margin:-24px -24px 0;border-bottom:3px solid var(--ink);border-radius:17px 23px 0 0}
+
+.av{display:inline-block;flex:none;border-radius:50%;border:2.5px solid var(--ink);overflow:hidden;background:#fff;line-height:0}
+.av img,.av svg{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.top{padding:12px 16px}main{padding:24px 16px 40px}.card{padding:18px}.gline{margin:-18px -18px 0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+
+  var COLORS = ['#FF7AA8', '#5ED6B0', '#6BB6FF', '#FFD23F', '#FF9A4D', '#C9A7FF'];
+  var TINTS = ['#FFD1E0', '#C5F2E3', '#CBE5FF', '#FFF0A8', '#FFD9B8', '#E6D9FF'];
+  var ROT = [-2, 1.5, -1, 2, -1.5, 1, -2.2];
+  var INK = '#2B2140';
+
+  var S = {
+    cfg: null, subs: {}, votes: {}, comments: {},
+    me: null, route: 'vao-lop', owner: false, filter: 'all',
+    db: null, loaded: {}, err: '', flash: {}, drafts: {}, setup: null,
+    pending: false, down: false, confirm: '', avatars: {}, auth: null, teacher: false, resetPw: false
+  };
+
+  /* ---------- tiny DOM helper (values from the database are always text) ---------- */
+  function el(tag, a) {
+    var e = document.createElement(tag);
+    if (a) {
+      Object.keys(a).forEach(function (k) {
+        var v = a[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') e.className = v;
+        else if (k === 'style') e.setAttribute('style', v);
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (k === 'value') e.value = v;
+        else e.setAttribute(k, v === true ? '' : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
+    return e;
+  }
+  function add(e, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(e, x); }); return; }
+    e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  function svg(str) {
+    var t = document.createElement('template');
+    t.innerHTML = str.trim();
+    return t.content.firstChild;
+  }
+  var ICON = {
+    arrow: '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    ext: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#2B2140" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#2B2140" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    checkY: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#FFD23F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    crown: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M3 18l-1-11 6 5 4-8 4 8 6-5-1 11z" fill="#FFD23F" stroke="#2B2140" stroke-width="2" stroke-linejoin="round"/></svg>',
+    starW: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="#fff" stroke="#2B2140" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    starY: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="#FFD23F" stroke="#FFD23F" stroke-width="2" stroke-linejoin="round"/></svg>',
+    star: '<svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="#fff" stroke="#2B2140" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    send: '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="#fff" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+    squig: '<svg viewBox="0 0 140 10" width="140" height="10" aria-hidden="true"><path d="M2 5 Q12 -1 22 5 T42 5 T62 5 T82 5 T102 5 T122 5 T138 5" fill="none" stroke="#FF7AA8" stroke-width="3" stroke-linecap="round"/></svg>'
+  };
+  function mascot(size, rot) {
+    return svg('<svg viewBox="0 0 80 80" width="' + size + '" height="' + size + '" aria-hidden="true" style="flex:none;transform:rotate(' + rot + 'deg)">' +
+      '<g transform="rotate(35 62 20)"><rect x="58" y="2" width="8" height="26" rx="3" fill="#FFD23F" stroke="#2B2140" stroke-width="2.5"/><path d="M58 28 h8 v6 q-4 5 -8 0z" fill="#FF7AA8" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/></g>' +
+      '<path d="M40 14 C18 14 6 28 8 44 C10 60 26 70 42 68 C51 67 48 60 54 58 C60 56 64 62 71 56 C79 46 72 14 40 14Z" fill="#fff" stroke="#2B2140" stroke-width="3" stroke-linejoin="round"/>' +
+      '<circle cx="22" cy="30" r="5" fill="#FF7AA8" stroke="#2B2140" stroke-width="2"/><circle cx="36" cy="22" r="5" fill="#5ED6B0" stroke="#2B2140" stroke-width="2"/>' +
+      '<circle cx="52" cy="22" r="5" fill="#6BB6FF" stroke="#2B2140" stroke-width="2"/><circle cx="64" cy="33" r="5" fill="#FFD23F" stroke="#2B2140" stroke-width="2"/>' +
+      '<circle cx="30" cy="46" r="2.6" fill="#2B2140"/><circle cx="46" cy="46" r="2.6" fill="#2B2140"/>' +
+      '<path d="M33 52 Q38 58 43 52" stroke="#2B2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="52" r="3" fill="#FF7AA8"/><circle cx="52" cy="52" r="3" fill="#FF7AA8"/>' +
+      '<path d="M14 3 L16 9 L22 11 L16 13 L14 19 L12 13 L6 11 L12 9Z" fill="#FFD23F" stroke="#2B2140" stroke-width="2" stroke-linejoin="round"/></svg>');
+  }
+  var AVBG = ['#FFD1E0', '#C5F2E3', '#CBE5FF', '#FFF0A8', '#FFD9B8', '#E6D9FF'];
+  function hashStr(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  function defaultAvatar(id) {
+    var h = hashStr(String(id)), bg = AVBG[h % 6], kind = Math.floor(h / 6) % 4, ears = '';
+    if (kind === 1) ears = '<path d="M7 28 L11 6 L28 15Z M57 28 L53 6 L36 15Z" fill="' + bg + '" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>';
+    else if (kind === 2) ears = '<circle cx="13" cy="13" r="8" fill="' + bg + '" stroke="#2B2140" stroke-width="2.5"/><circle cx="51" cy="13" r="8" fill="' + bg + '" stroke="#2B2140" stroke-width="2.5"/><circle cx="13" cy="13" r="3.5" fill="#FF7AA8"/><circle cx="51" cy="13" r="3.5" fill="#FF7AA8"/>';
+    else if (kind === 3) ears = '<ellipse cx="22" cy="9" rx="6" ry="13" fill="' + bg + '" stroke="#2B2140" stroke-width="2.5"/><ellipse cx="42" cy="9" rx="6" ry="13" fill="' + bg + '" stroke="#2B2140" stroke-width="2.5"/>';
+    var mouth = kind % 2 ? 'M27 43 Q32 49 37 43' : 'M26 42 Q32 50 38 42';
+    return svg('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="' + bg + '"/>' + ears +
+      '<circle cx="32" cy="38" r="20" fill="' + bg + '"/>' +
+      '<circle cx="24" cy="36" r="3" fill="#2B2140"/><circle cx="40" cy="36" r="3" fill="#2B2140"/>' +
+      '<path d="' + mouth + '" stroke="#2B2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="18" cy="43" r="4" fill="#FF7AA8" opacity=".6"/><circle cx="46" cy="43" r="4" fill="#FF7AA8" opacity=".6"/></svg>');
+  }
+  function avatar(id, size) {
+    var a = S.avatars[id];
+    var img = (a && typeof a.img === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(a.img)) ? a.img : null;
+    var box = el('span', { class: 'av', style: 'width:' + size + 'px;height:' + size + 'px' });
+    box.appendChild(img ? el('img', { src: img, alt: '' }) : defaultAvatar(id));
+    return box;
+  }
+  function resizeImage(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var s = Math.min(im.width, im.height), c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 128, 128);
+          res(c.toDataURL('image/jpeg', 0.82));
+        };
+        im.onerror = rej; im.src = fr.result;
+      };
+      fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- roster helpers ---------- */
+  function groups() { return (S.cfg && Array.isArray(S.cfg.groups)) ? S.cfg.groups : []; }
+  function col(gi) { return COLORS[gi % COLORS.length]; }
+  function tint(gi) { return TINTS[gi % TINTS.length]; }
+  function findMember(id) {
+    var gs = groups();
+    for (var gi = 0; gi < gs.length; gi++) {
+      var ms = gs[gi].members || [];
+      for (var mi = 0; mi < ms.length; mi++) if (ms[mi].id === id) return { gi: gi, mi: mi, g: gs[gi], m: ms[mi] };
+    }
+    return null;
+  }
+  function me() { return S.me ? findMember(S.me) : null; }
+  function authorGi(gi) { var n = groups().length; return (gi - 1 + n) % n; }
+  function safeLink(u) { return typeof u === 'string' && /^https:\/\//i.test(u) ? u : null; }
+  function timeStr(t) { try { return new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+
+  /* ---------- database ---------- */
+  function docData(d) {
+    if (d === null || d === undefined) return null;
+    if (typeof d.data === 'function') return d.data();
+    if ('data' in d) return d.data;
+    return d;
+  }
+  function docExists(s) {
+    if (s === null || s === undefined) return false;
+    if (typeof s.exists === 'function') return s.exists();
+    if ('exists' in s) return !!s.exists;
+    return docData(s) !== null;
+  }
+  function toMap(qs) {
+    var arr = [];
+    if (Array.isArray(qs)) arr = qs;
+    else if (qs && Array.isArray(qs.docs)) arr = qs.docs;
+    else if (qs && typeof qs.forEach === 'function') qs.forEach(function (x) { arr.push(x); });
+    var out = {};
+    arr.forEach(function (d) {
+      var id = d.id || (d.ref && d.ref.id);
+      var data = docData(d);
+      if (id && data) out[id] = data;
+    });
+    return out;
+  }
+  function watch(ref, cb) {
+    var first = true;
+    function ok(x) { first = false; cb(x); }
+    function fail() { S.err = 'Không tải được dữ liệu. Hãy tải lại trang.'; render(); }
+    try {
+      if (typeof ref.onSnapshot === 'function') { ref.onSnapshot(ok, fail); return; }
+    } catch (e) { /* fall through to polling */ }
+    function poll() { Promise.resolve(ref.get()).then(ok).catch(fail); }
+    poll();
+    setInterval(poll, 4000);
+  }
+  async function save(path, data) {
+    if (!S.db) throw new Error('nodb');
+    await S.db.doc(path).set(data);
+  }
+  async function remove(path) {
+    if (!S.db) throw new Error('nodb');
+    await S.db.doc(path).delete();
+  }
+  function flash(key, text, ms) {
+    S.flash[key] = text;
+    render();
+    setTimeout(function () { delete S.flash[key]; render(); }, ms || 3000);
+  }
+
+  /* ---------- render control ---------- */
+  function typing() {
+    var a = document.activeElement;
+    return !!a && ((a.tagName === 'INPUT' && a.type !== 'file') || a.tagName === 'TEXTAREA');
+  }
+  function render() {
+    if (typing()) { S.pending = true; return; }
+    var root = document.getElementById('app');
+    var y = window.scrollY;
+    root.replaceChildren(el('div', null, header(), el('main', null, page())));
+    window.scrollTo(0, y);
+  }
+  document.addEventListener('pointerdown', function () { S.down = true; });
+  document.addEventListener('pointerup', function () { setTimeout(function () { S.down = false; }, 250); });
+  document.addEventListener('focusout', function () {
+    (function tryRender() {
+      setTimeout(function () {
+        if (!S.pending) return;
+        if (S.down || typing()) { tryRender(); return; }
+        S.pending = false;
+        render();
+      }, 300);
+    })();
+  });
+  function route() {
+    var r = (location.hash || '').replace('#', '');
+    var ok = ['vao-lop', 'nop-bai', 'vote', 'bang-vang', 'thiet-lap'];
+    S.route = ok.indexOf(r) >= 0 ? r : 'vao-lop';
+    render();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- shell ---------- */
+  function header() {
+    var items = [['vao-lop', 'Trang chủ'], ['bang-vang', 'Bảng vàng'], ['thiet-lap', 'Giáo viên']];
+    var who = me();
+    return el('header', { class: 'top' },
+      el('a', { class: 'brand', href: '#vao-lop' }, mascot(46, -6), 'Đấu trường Vibe Design'),
+      el('nav', { class: 'nav' },
+        items.map(function (it) { return el('a', { class: 'nl' + (S.route === it[0] ? ' on' : ''), href: '#' + it[0] }, it[1]); }),
+        who ? el('span', { class: 'pill', style: 'align-self:center;background:' + col(who.gi) }, who.m.name) : null
+      )
+    );
+  }
+  function banner() {
+    var b = [];
+    if (!S.db) b.push(el('div', { class: 'banner' }, 'Chưa mở được dữ liệu của lớp. Hãy đăng nhập Claude rồi tải lại trang.'));
+    if (S.err) b.push(el('div', { class: 'banner' }, S.err));
+    return b;
+  }
+  function needName() {
+    return el('div', { class: 'card' },
+      el('h2', null, 'Bạn chọn tên trước đã nhé'),
+      el('p', null, 'Vào màn Vào lớp, bấm vào tên của bạn rồi quay lại đây.'),
+      el('a', { class: 'btn', href: '#vao-lop', style: 'align-self:flex-start;text-decoration:none' }, 'Đến màn Vào lớp'));
+  }
+  function whoLine(w) {
+    return el('div', { style: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap' },
+      el('span', { class: 'pill', style: 'background:' + col(w.gi) }, w.g.name),
+      el('span', { style: 'font-size:21px' }, w.m.name),
+      el('a', { href: '#vao-lop', style: 'min-height:44px;display:flex;align-items:center;margin-left:8px;font-size:18px' }, 'Đổi tên'));
+  }
+  function setMe(id) {
+    S.me = id;
+    try { localStorage.setItem('duv_me', id); } catch (e) { /* ignore */ }
+    render();
+  }
+
+  function page() {
+    var p;
+    if (S.route === 'nop-bai') p = pageSubmit();
+    else if (S.route === 'vote') p = pageVote();
+    else if (S.route === 'bang-vang') p = pageBoard();
+    else if (S.route === 'thiet-lap') p = pageSetup();
+    else p = pageHome();
+    return el('div', { style: 'display:contents' }, banner(), p);
+  }
+
+  /* ---------- 1. Vao lop ---------- */
+  function pageHome() {
+    var gs = groups();
+    var steps = [['1', 'Chọn tên của bạn', 0], ['2', 'Vẽ UI rồi dán link nộp', 1], ['3', 'Nhóm ra đề vote, mỗi người một phiếu', 2]];
+    var left = el('div', { class: 'col', style: 'flex:1 1 380px;gap:18px;align-items:flex-start' },
+      el('span', { class: 'pill', style: 'background:#FFD23F;transform:rotate(-3deg)' }, 'Buổi học UI'),
+      el('div', { style: 'display:flex;align-items:center;gap:16px' },
+        el('h1', { style: 'font-size:clamp(34px,5vw,48px);line-height:1' }, 'Đấu trường', el('br'), 'Vibe Design'), mascot(96, 8)),
+      el('p', { style: 'font-size:24px;line-height:1.25' }, 'Vẽ cho đề của nhóm khác, rồi nhóm ra đề sẽ vote bài xịn nhất!'),
+      svg(ICON.squig),
+      el('div', { class: 'col', style: 'align-self:stretch' },
+        steps.map(function (s) {
+          return el('div', { style: 'display:flex;align-items:center;gap:10px;background:' + COLORS[s[2]] + ';border:3px solid ' + INK + ';border-radius:14px;padding:8px 14px;box-shadow:3px 3px 0 ' + INK },
+            el('span', { class: 'hf', style: 'font-weight:800;font-size:22px' }, s[0]),
+            el('span', { style: 'font-size:19px;line-height:1.15' }, s[1]));
+        })));
+
+    var who = el('div', { class: 'card' },
+      el('div', { style: 'display:flex;align-items:center;gap:10px' }, el('span', { class: 'stepn' }, '1'), el('h2', null, 'Bạn là ai?')));
+    if (!gs.length) {
+      who.appendChild(el('p', null, 'Lớp chưa có danh sách. Thầy/cô cần vào mục Thiết lập để nhập nhóm và thành viên.'));
+      if (S.owner) who.appendChild(el('a', { class: 'btn', href: '#thiet-lap', style: 'align-self:flex-start;text-decoration:none' }, 'Đi tới Thiết lập lớp'));
+    } else {
+      who.appendChild(el('div', { class: 'row' }, gs.map(function (g, gi) {
+        return el('div', { class: 'col', style: 'flex:1 1 150px' },
+          el('span', { class: 'pill', style: 'background:' + col(gi) + ';transform:rotate(' + ROT[gi % ROT.length] + 'deg)' }, g.name),
+          (g.members || []).map(function (m) {
+            var on = S.me === m.id;
+            return el('button', { class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', style: on ? 'box-shadow:3px 3px 0 ' + col(gi) : null, onClick: function () { setMe(m.id); } },
+              avatar(m.id, 30), m.name, on ? svg(ICON.checkY) : null);
+          }));
+      })));
+    }
+    var act = el('div', { class: 'card b' },
+      el('div', { style: 'display:flex;align-items:center;gap:10px' }, el('span', { class: 'stepn' }, '2'), el('h2', null, 'Bạn muốn làm gì?')),
+      el('div', { class: 'row' },
+        el('a', { class: 'bigbtn pop', href: '#nop-bai', style: 'background:#FFD23F' }, el('span', null, el('b', null, 'Nộp bài vẽ'), 'Dán link UI bạn vừa vẽ'), svg(ICON.arrow)),
+        el('a', { class: 'bigbtn pop', href: '#vote', style: 'background:#5ED6B0' }, el('span', null, el('b', null, 'Vote bài xịn nhất'), 'Chỉ nhóm ra đề mới được vote'), svg(ICON.arrow))));
+    return el('div', { class: 'row', style: 'gap:40px;align-items:center;padding-top:8px' }, left,
+      el('div', { class: 'col', style: 'flex:1.4 1 520px;gap:24px' }, who, act));
+  }
+
+  /* ---------- 2. Nop bai ---------- */
+  function pageSubmit() {
+    var w = me();
+    if (!w) return needName();
+    var mine = S.subs[w.m.id];
+    var link = el('input', { class: 'in', id: 'lk', type: 'text', placeholder: 'Dán link Stitch vào đây', value: S.drafts.link !== undefined ? S.drafts.link : (mine ? mine.link : ''), onInput: function (e) { S.drafts.link = e.target.value; } });
+    var note = el('textarea', { class: 'ta', id: 'nt', rows: 4, placeholder: 'Ghi chú thêm cho bài vẽ của bạn', onInput: function (e) { S.drafts.note = e.target.value; } });
+    note.value = S.drafts.note !== undefined ? S.drafts.note : (mine ? (mine.note || '') : '');
+    var msg = S.flash.submit;
+    var status;
+    if (msg) status = el('div', { class: 'strip' + (msg.indexOf('Đã') === 0 ? '' : ' err') }, msg);
+    else if (mine) status = el('div', { class: 'strip' }, 'Đã nộp lúc ' + timeStr(mine.at) + '. Nộp lại bằng link mới thì bài cũ sẽ được thay.');
+    else status = el('div', { class: 'strip' }, 'Chưa nộp. Nộp lại bằng link mới thì bài cũ sẽ được thay.');
+    var btn = el('button', {
+      class: 'btn', onClick: async function () {
+        var v = (link.value || '').trim();
+        if (!safeLink(v)) { flash('submit', 'Link cần bắt đầu bằng https:// nhé.'); return; }
+        try {
+          var rec = { member: w.m.id, link: v, note: (note.value || '').trim().slice(0, 500), at: Date.now() };
+          await save('submissions/' + w.m.id, rec);
+          S.subs[w.m.id] = rec; delete S.drafts.link; delete S.drafts.note;
+          flash('submit', 'Đã nộp bài!');
+        } catch (e) { flash('submit', 'Chưa gửi được, bạn thử lại nhé.'); }
+      }
+    }, 'Gửi bài!', svg(ICON.send));
+    return el('div', { style: 'display:contents' },
+      el('div', { class: 'col' }, whoLine(w), el('h1', null, 'Đến lượt bạn vẽ rồi nè!')),
+      el('div', { class: 'card b', style: 'max-width:640px;width:100%' },
+        el('div', { class: 'col', style: 'gap:6px' }, el('label', { class: 'lb', for: 'lk' }, 'Link bài vẽ của bạn'), link),
+        el('div', { class: 'col', style: 'gap:6px' }, el('label', { class: 'lb', for: 'nt' }, 'Ghi chú ', el('span', { style: 'font-family:Patrick Hand,cursive;font-weight:400;font-size:17px' }, '(không bắt buộc)')), note),
+        btn, status),
+      el('a', { class: 'bigbtn pop', href: '#vote', style: 'background:#5ED6B0;max-width:640px;width:100%;flex:none' }, el('span', null, el('b', null, 'Tiếp theo: đi vote'), 'Chấm bài của nhóm bạn vẽ cho đề của bạn'), svg(ICON.arrow)));
+  }
+
+  /* ---------- 3. Vote ---------- */
+  function pageVote() {
+    var w = me();
+    if (!w) return needName();
+    var gs = groups();
+    if (gs.length < 2) return el('div', { class: 'card' }, el('p', null, 'Lớp chưa đủ nhóm để vote.'));
+    var agi = authorGi(w.gi);
+    var A = gs[agi];
+    var cards = [];
+    (A.members || []).forEach(function (m, idx) {
+      var sub = S.subs[m.id];
+      if (!sub) return;
+      cards.push({ m: m, num: idx + 1, sub: sub });
+    });
+    var myVote = S.votes[w.m.id] ? S.votes[w.m.id].target : null;
+    var votedName = null;
+    cards.forEach(function (c) { if (c.m.id === myVote) votedName = c.m.name; });
+
+    var head = el('div', { class: 'row', style: 'align-items:flex-end;justify-content:space-between;gap:20px' },
+      el('div', { class: 'col' }, whoLine(w), el('h1', null, 'Chọn bài xịn nhất nào!'),
+        el('p', { style: 'font-size:22px' }, A.name + ' đã vẽ cho đề của nhóm bạn.')),
+      el('div', { style: 'display:flex;align-items:center;gap:12px;padding:12px 18px;background:#FFD23F;border:3px solid ' + INK + ';border-radius:16px 22px 14px 24px/22px 14px 24px 16px;box-shadow:4px 4px 0 ' + INK },
+        svg(ICON.star),
+        el('span', { style: 'font-size:21px;line-height:1.2' }, 'Bạn có ', el('b', { class: 'hf', style: 'font-weight:800' }, '1 phiếu'), ' duy nhất.', el('br'), votedName ? 'Đã vote cho ' + votedName : 'Chưa vote')));
+
+    var list;
+    if (!cards.length) list = el('div', { class: 'card' }, el('h2', null, 'Chưa có bài nào để vote'), el('p', null, 'Chờ ' + A.name + ' nộp bài nhé. Trang sẽ tự cập nhật.'));
+    else list = el('div', { class: 'row', style: 'gap:24px;padding-top:8px' }, cards.map(function (c) { return voteCard(w, c, c.m.id === myVote); }));
+    return el('div', { style: 'display:contents' }, head, list,
+      el('p', { style: 'text-align:center' }, 'Vote và nhận xét là hai việc riêng. Muốn đổi ý thì bấm Vote ở bài khác nhé.'),
+      el('a', { class: 'bigbtn pop', href: '#bang-vang', style: 'background:#FFD23F;align-self:center;max-width:480px;width:100%;flex:none' }, el('span', null, el('b', null, 'Xem Bảng vàng'), 'Xem ai đang dẫn đầu'), svg(ICON.arrow)));
+  }
+  function voteCard(w, c, voted) {
+    var key = 'c_' + c.m.id;
+    var existing = S.comments[w.m.id + '__' + c.m.id];
+    var ta = el('textarea', { class: 'ta', id: 'cm' + c.num, rows: 3, placeholder: 'Viết vài dòng cho bài này...', style: 'padding:8px 12px;font-size:18px;resize:none', onInput: function (e) { S.drafts[key] = e.target.value; } });
+    ta.value = S.drafts[key] !== undefined ? S.drafts[key] : (existing ? existing.text : '');
+    var fl = S.flash[key];
+    var link = safeLink(c.sub.link);
+    var vote = el('button', {
+      class: 'votebtn' + (voted ? ' on' : ''), 'aria-pressed': voted ? 'true' : 'false', style: 'flex:1;justify-content:center', onClick: async function () {
+        try {
+          var rec = { voter: w.m.id, target: c.m.id, at: Date.now() };
+          await save('votes/' + w.m.id, rec);
+          S.votes[w.m.id] = rec;
+          render();
+        } catch (e) { flash('vote', 'Chưa vote được, bạn thử lại nhé.'); }
+      }
+    }, svg(voted ? ICON.starY : ICON.starW), voted ? 'Đã vote' : 'Vote');
+    var send = el('button', {
+      class: 'send', onClick: async function () {
+        var t = (ta.value || '').trim().slice(0, 600);
+        if (!t) { flash(key, 'Viết vài dòng rồi gửi nhé.'); return; }
+        try {
+          var rec = { voter: w.m.id, target: c.m.id, text: t, at: Date.now() };
+          await save('comments/' + w.m.id + '__' + c.m.id, rec);
+          S.comments[w.m.id + '__' + c.m.id] = rec; delete S.drafts[key];
+          flash(key, 'Đã gửi nhận xét ✓');
+        } catch (e) { flash(key, 'Chưa gửi được, bạn thử lại nhé.'); }
+      }
+    }, 'Gửi nhận xét');
+    return el('div', { class: 'vcard' + (voted ? ' voted' : '') },
+      voted ? el('span', { class: 'badge' }, svg(ICON.check)) : null,
+      el('div', { style: 'display:flex;align-items:center;gap:12px' },
+        avatar(c.m.id, 56),
+        el('span', { class: 'hf', style: 'font-weight:700;font-size:22px;line-height:1.1;overflow-wrap:anywhere' }, c.m.name)),
+      el('div', { style: 'display:flex;gap:10px' },
+        link ? el('a', { class: 'xem', href: link, target: '_blank', rel: 'noopener noreferrer', style: 'flex:1' }, 'Xem bài', svg(ICON.ext)) : el('span', { class: 'xem', style: 'flex:1' }, 'Link chưa hợp lệ'),
+        vote),
+      c.sub.note ? el('p', { style: 'font-size:17px;line-height:1.25;overflow-wrap:anywhere' }, 'Ghi chú của tác giả: ' + c.sub.note) : null,
+      el('div', { class: 'dash' },
+        el('label', { class: 'hf', for: 'cm' + c.num, style: 'font-weight:700;font-size:18px' }, 'Nhận xét ', el('span', { style: 'font-family:Patrick Hand,cursive;font-weight:400;font-size:15px' }, '(hiện công khai kèm tên bạn)')),
+        ta,
+        el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:10px' },
+          existing ? trashBtn('d_' + key, function () {
+            var id = w.m.id + '__' + c.m.id;
+            return remove('comments/' + id).then(function () { delete S.comments[id]; delete S.drafts[key]; delete S.flash[key]; render(); });
+          }) : el('span'),
+          send),
+        fl ? el('span', { style: 'font-size:17px;align-self:flex-end' }, fl) : null));
+  }
+
+  /* ---------- 4. Bang vang ---------- */
+  function pageBoard() {
+    var gs = groups();
+    var top = el('div', { class: 'row', style: 'align-items:center;justify-content:space-between' },
+      el('div', { style: 'display:flex;align-items:center;gap:14px;flex-wrap:wrap' }, el('h1', null, 'Bảng vàng'), el('span', { class: 'pill', style: 'background:#5ED6B0;transform:rotate(3deg)' }, 'Cả lớp cùng xem')),
+      el('div', { style: 'display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border:3px solid ' + INK + ';border-radius:16px 22px 14px 24px/22px 14px 24px 16px;box-shadow:4px 4px 0 ' + INK },
+        svg('<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="6" fill="#FF7AA8" stroke="#2B2140" stroke-width="2.5"/></svg>'),
+        el('span', { style: 'font-size:20px' }, 'Cập nhật trực tiếp khi có người vote')));
+    if (gs.length < 2) return el('div', { style: 'display:contents' }, top, el('div', { class: 'card' }, el('p', null, 'Lớp chưa có danh sách nhóm.')));
+
+    var secs = el('div', { class: 'row', style: 'gap:24px;align-items:flex-start' }, gs.map(function (g, gi) { return boardCard(g, gi); }));
+    return el('div', { style: 'display:contents' }, top, secs, wall());
+  }
+  function boardCard(g, gi) {
+    var gs = groups();
+    var A = gs[authorGi(gi)];
+    var voters = {};
+    (g.members || []).forEach(function (m) { voters[m.id] = true; });
+    var counts = {};
+    var voted = 0;
+    Object.keys(S.votes).forEach(function (k) {
+      var v = S.votes[k];
+      if (!v || !voters[v.voter]) return;
+      if (!S.subs[v.target]) return;
+      counts[v.target] = (counts[v.target] || 0) + 1;
+      voted++;
+    });
+    var rows = [];
+    (A.members || []).forEach(function (m, idx) {
+      if (S.subs[m.id]) rows.push({ m: m, num: idx + 1, v: counts[m.id] || 0, sub: S.subs[m.id] });
+    });
+    rows.sort(function (a, b) { return b.v - a.v || a.num - b.num; });
+    var mx = rows.length ? rows[0].v : 0;
+    var total = (g.members || []).length || 1;
+    return el('div', { class: 'card' + (gi % 2 ? ' b' : ''), style: 'flex:1 1 320px;gap:14px' },
+      el('div', { class: 'col', style: 'gap:6px' },
+        el('span', { class: 'pill', style: 'background:' + col(gi) + ';transform:rotate(' + ROT[gi % ROT.length] + 'deg)' }, g.name)),
+      rows.length ? rows.map(function (r) {
+        var link = safeLink(r.sub.link);
+        var win = mx > 0 && r.v === mx;
+        return el('div', { class: 'col', style: 'gap:6px' },
+          el('div', { style: 'display:flex;align-items:center;gap:8px;font-size:19px;line-height:1.1;flex-wrap:wrap' },
+            avatar(r.m.id, win ? 44 : 38),
+            el('b', { class: 'hf', style: 'font-weight:700;font-size:19px;overflow-wrap:anywhere;min-width:0' }, r.m.name),
+            win ? svg(ICON.crown) : null,
+            link ? el('a', { href: link, target: '_blank', rel: 'noopener noreferrer', style: 'display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:16px' }, 'xem', svg(ICON.ext)) : null,
+            null),
+          el('div', { style: 'display:flex;align-items:center;gap:10px' },
+            el('div', { class: 'bar' }, r.v ? el('i', { style: 'width:' + Math.min(100, Math.round(r.v / total * 100)) + '%;background:' + col(gi) }) : null),
+            el('span', { class: 'hf', style: 'min-width:64px;text-align:right;font-weight:800;font-size:20px;line-height:1' }, r.v + ' phiếu')));
+      }) : el('p', { style: 'font-size:18px' }, 'Chưa có bài nộp.'));
+  }
+  var TRASH = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>';
+  function trashBtn(key, fn) {
+    var armed = S.confirm === key;
+    return el('button', {
+      class: 'trash' + (armed ? ' arm' : ''), 'aria-label': 'Xóa nhận xét của mình', title: 'Xóa nhận xét của mình', onClick: function () {
+        if (!armed) { S.confirm = key; render(); setTimeout(function () { if (S.confirm === key) { S.confirm = ''; render(); } }, 4000); return; }
+        S.confirm = '';
+        Promise.resolve(fn()).catch(function () { S.err = 'Chưa xóa được.'; render(); });
+      }
+    }, svg(TRASH), armed ? 'Bấm lần nữa' : null);
+  }
+  function dangerBtn(key, label, fn) {
+    var armed = S.confirm === key;
+    return el('button', {
+      class: 'mini', onClick: function () {
+        if (!armed) { S.confirm = key; render(); setTimeout(function () { if (S.confirm === key) { S.confirm = ''; render(); } }, 4000); return; }
+        S.confirm = '';
+        Promise.resolve(fn()).catch(function () { S.err = 'Chưa xóa được.'; render(); });
+      }
+    }, armed ? 'Bấm lần nữa để xóa' : label);
+  }
+  function wall() {
+    var gs = groups();
+    var all = [];
+    Object.keys(S.comments).forEach(function (id) {
+      var c = S.comments[id];
+      var v = findMember(c.voter), t = findMember(c.target);
+      if (!v || !t) return;
+      all.push({ id: id, c: c, v: v, t: t });
+    });
+    all.sort(function (a, b) { return (b.c.at || 0) - (a.c.at || 0); });
+    function person(m, sz) {
+      return el('div', { style: 'display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:1' },
+        avatar(m.id, sz),
+        el('b', { class: 'hf', style: 'font-weight:700;font-size:17px;line-height:1.1;text-align:center;overflow-wrap:anywhere' }, m.name));
+    }
+    function bubble() {
+      return el('div', { style: 'display:flex;flex-direction:column;align-items:center;flex:none' },
+        svg('<svg width="38" height="22" viewBox="0 0 38 20" aria-hidden="true"><path d="M4 10h30M26 3l8 7-8 7" fill="none" stroke="#2B2140" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
+    }
+    return el('div', { class: 'wall' },
+      el('div', { class: 'col', style: 'gap:4px' }, el('h2', { style: 'font-weight:800;font-size:32px' }, 'Tường nhận xét'), el('span', null, 'Ai nhận xét ai, xem hết ở đây. ' + all.length + ' nhận xét.')),
+      all.length ? el('div', { class: 'row', style: 'gap:26px;padding:10px 6px 6px;align-items:flex-start' }, all.map(function (x, i) {
+        return el('div', { class: 'note', style: 'background:' + tint(x.v.gi) + ';transform:rotate(' + ROT[i % ROT.length] + 'deg)' },
+          el('span', { class: 'tape' }),
+          el('div', { style: 'display:flex;align-items:center;gap:6px' }, person(x.v.m, 46), bubble(), person(x.t.m, 46)),
+          el('span', { style: 'font-size:21px;line-height:1.25;overflow-wrap:anywhere;background:rgba(255,255,255,.55);border:2px dashed ' + INK + ';border-radius:12px;padding:8px 10px' }, x.c.text),
+          null);
+      })) : el('p', null, 'Chưa có nhận xét nào.'));
+  }
+
+  /* ---------- 5. Thiet lap lop (giao vien) ---------- */
+  function lines(t) { return String(t || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  async function sha(s) {
+    try {
+      var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return Array.from(new Uint8Array(b)).map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    } catch (e) {
+      var h = 5381;
+      for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+      return 'f' + (h >>> 0).toString(16);
+    }
+  }
+  async function setPassword(pw) {
+    var salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    var rec = { salt: salt, hash: await sha(salt + ':' + pw) };
+    await save('config/auth', rec);
+    S.auth = rec; S.teacher = true;
+  }
+  async function checkPassword(pw) {
+    if (!S.auth) return false;
+    return (await sha(S.auth.salt + ':' + pw)) === S.auth.hash;
+  }
+  function pageLock() {
+    if (!S.loaded.auth) return el('div', { class: 'card' }, el('p', null, 'Đang tải...'));
+    var need = !S.auth || S.resetPw;
+    if (need && !S.owner) return el('div', { class: 'card', style: 'max-width:520px' }, el('h2', null, 'Khu vực giáo viên'), el('p', null, 'Giáo viên chưa đặt mật khẩu. Chủ trang cần mở trang bằng tài khoản của mình để đặt mật khẩu lần đầu.'));
+    var msg = S.flash.lock;
+    var p1 = el('input', { class: 'in', id: 'pw1', type: 'password', autocomplete: 'off', 'aria-label': 'Mật khẩu', placeholder: need ? 'Mật khẩu mới (ít nhất 4 ký tự)' : 'Mật khẩu giáo viên' });
+    var p2 = need ? el('input', { class: 'in', id: 'pw2', type: 'password', autocomplete: 'off', 'aria-label': 'Nhập lại mật khẩu', placeholder: 'Nhập lại mật khẩu' }) : null;
+    async function go() {
+      var a = p1.value;
+      if (need) {
+        if (a.length < 4) { flash('lock', 'Mật khẩu cần ít nhất 4 ký tự.'); return; }
+        if (a !== p2.value) { flash('lock', 'Hai lần nhập chưa khớp.'); return; }
+        try { await setPassword(a); S.resetPw = false; render(); }
+        catch (e) { flash('lock', 'Chưa lưu được. Hãy mở trang bằng tài khoản chủ trang.'); }
+      } else if (await checkPassword(a)) { S.teacher = true; render(); }
+      else flash('lock', 'Sai mật khẩu.');
+    }
+    function onKey(e) { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); go(); } }
+    p1.addEventListener('keydown', onKey);
+    if (p2) p2.addEventListener('keydown', onKey);
+    return el('div', { class: 'card', style: 'max-width:520px;width:100%' },
+      el('div', { style: 'display:flex;align-items:center;gap:10px' },
+        svg('<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="#FFD23F" stroke="#2B2140" stroke-width="2.5"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="#2B2140" stroke-width="2.5"/></svg>'),
+        el('h2', null, need ? 'Đặt mật khẩu giáo viên' : 'Khu vực giáo viên')),
+      el('p', null, need ? 'Chỉ giáo viên biết mật khẩu này. Mật khẩu dùng để mở phần Thiết lập và xóa bài, nhận xét.' : 'Nhập mật khẩu để thiết lập lớp.'),
+      p1, p2,
+      msg ? el('div', { class: 'strip err' }, msg) : null,
+      el('button', { class: 'btn', onClick: go }, need ? 'Lưu mật khẩu' : 'Mở khóa'),
+      (!need && S.owner) ? el('button', { class: 'mini', style: 'align-self:flex-start;min-height:44px', onClick: function () { S.resetPw = true; render(); } }, 'Quên mật khẩu? Đặt lại (chỉ chủ trang)') : null);
+  }
+  async function uploadAvatar(id, file) {
+    try {
+      var img = await resizeImage(file);
+      await save('avatars/' + id, { img: img, at: Date.now() });
+      S.avatars[id] = { img: img };
+      flash('av_' + id, 'Đã lưu ảnh ✓');
+    } catch (e) { flash('av_' + id, 'Chưa tải được ảnh. Hãy mở bằng tài khoản chủ trang.'); }
+  }
+  async function removeAvatar(id) {
+    try { await remove('avatars/' + id); delete S.avatars[id]; render(); }
+    catch (e) { flash('av_' + id, 'Chưa xóa được ảnh.'); }
+  }
+  function avatarRow(m) {
+    var fl = S.flash['av_' + m.id];
+    var has = !!(S.avatars[m.id] && S.avatars[m.id].img);
+    var inp = el('input', { type: 'file', accept: 'image/*', 'aria-label': 'Tải ảnh cho ' + m.name, style: 'position:absolute;width:1px;height:1px;opacity:0', onChange: function (e) { var f = e.target.files && e.target.files[0]; if (f) uploadAvatar(m.id, f); } });
+    return el('div', { style: 'display:flex;align-items:center;gap:10px;flex-wrap:wrap' },
+      avatar(m.id, 44),
+      el('span', { style: 'flex:1 1 90px;min-width:0;overflow-wrap:anywhere' }, m.name),
+      el('label', { class: 'send', style: 'position:relative;align-self:auto;display:flex;align-items:center;cursor:pointer' }, has ? 'Đổi ảnh' : 'Tải ảnh', inp),
+      has ? el('button', { class: 'mini', style: 'min-height:44px', onClick: function () { removeAvatar(m.id); } }, 'Xóa ảnh') : null,
+      fl ? el('span', { style: 'font-size:16px;flex-basis:100%' }, fl) : null);
+  }
+  function pageSetup() {
+    if (!S.teacher) return pageLock();
+    if (!S.setup && S.loaded.config) {
+      var gs = groups();
+      S.setup = gs.length ? gs.map(function (g) { return { name: g.name, text: (g.members || []).map(function (m) { return m.name; }).join('\n') }; })
+        : [1, 2, 3].map(function (i) { return { name: 'Nhóm ' + i, text: '' }; });
+    }
+    if (!S.setup) return el('div', { class: 'card' }, el('p', null, 'Đang tải...'));
+    var total = 0;
+    S.setup.forEach(function (g) { total += lines(g.text).length; });
+    var msg = S.flash.setup;
+    var cards = S.setup.map(function (g, i) {
+      var nextName = (S.setup[(i + 1) % S.setup.length].name || '').trim() || ('Nhóm ' + ((i + 1) % S.setup.length + 1));
+      var counter = el('span', null, lines(g.text).length + ' thành viên');
+      var nm = el('input', { class: 'in', id: 'gn' + i, type: 'text', value: g.name, onInput: function (e) { g.name = e.target.value; } });
+      var ta = el('textarea', { class: 'ta', id: 'gm' + i, rows: 6, style: 'line-height:1.3', onInput: function (e) { g.text = e.target.value; counter.textContent = lines(g.text).length + ' thành viên'; } });
+      ta.value = g.text;
+      var saved = (groups()[i] && groups()[i].members) || [];
+      return el('div', { class: 'card' + (i % 2 ? ' b' : ''), style: 'flex:1 1 320px' },
+        el('div', { class: 'gline', style: 'background:' + col(i) }),
+        el('div', { class: 'col', style: 'gap:6px' }, el('label', { class: 'lb', for: 'gn' + i }, 'Tên nhóm'), nm),
+        el('div', { class: 'col', style: 'gap:6px' }, el('label', { class: 'lb', for: 'gm' + i }, 'Thành viên ', el('span', { style: 'font-family:Patrick Hand,cursive;font-weight:400;font-size:17px' }, '(mỗi dòng một tên)')), ta, counter),
+        el('div', { class: 'dash' },
+          el('span', { class: 'lb' }, 'Ảnh đại diện'),
+          saved.length ? saved.map(avatarRow) : el('span', { style: 'font-size:17px' }, 'Bấm Lưu thiết lập trước, rồi tải ảnh đại diện ở đây.')),
+        el('div', { class: 'strip', style: 'border-width:2.5px;border-radius:14px' }, svg(ICON.arrow), el('span', null, 'Vẽ cho đề của ', el('b', { class: 'hf', style: 'font-weight:700' }, nextName))));
+    });
+    var np = el('input', { class: 'in', id: 'npw', type: 'password', autocomplete: 'off', 'aria-label': 'Mật khẩu mới', placeholder: 'Mật khẩu mới (ít nhất 4 ký tự)', style: 'max-width:320px' });
+    return el('div', { style: 'display:contents' },
+      el('div', { class: 'row', style: 'align-items:center;justify-content:space-between' },
+        el('div', { class: 'col' },
+          el('div', { style: 'display:flex;align-items:center;gap:14px;flex-wrap:wrap' }, el('h1', null, 'Thiết lập lớp'), el('span', { class: 'pill', style: 'background:#FFD23F;transform:rotate(3deg)' }, 'Chỉ giáo viên')),
+          el('p', { style: 'font-size:21px' }, 'Đặt tên nhóm, dán danh sách thành viên và tải ảnh đại diện. Bấm Lưu là các màn tự cập nhật.')),
+        el('div', { style: 'padding:10px 16px;background:#fff;border:3px solid ' + INK + ';border-radius:16px 22px 14px 24px/22px 14px 24px 16px;box-shadow:4px 4px 0 ' + INK }, 'Tổng: ' + S.setup.length + ' nhóm, ' + total + ' học sinh')),
+      el('div', { class: 'row', style: 'gap:24px;align-items:flex-start' }, cards),
+      el('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:20px' },
+        el('button', { class: 'btn', onClick: saveSetup }, 'Lưu thiết lập', svg(ICON.check)),
+        S.setup.length < 6 ? el('button', { class: 'send', style: 'align-self:auto;background:#fff', onClick: function () { S.setup.push({ name: 'Nhóm ' + (S.setup.length + 1), text: '' }); render(); } }, '+ Thêm nhóm') : null,
+        el('span', { style: 'flex:1 1 300px;line-height:1.25' }, msg || 'Sửa được bất cứ lúc nào. Ai đã vote rồi thì dữ liệu vẫn được giữ.')),
+      el('div', { class: 'card b', style: 'max-width:520px' },
+        el('h2', null, 'Mật khẩu giáo viên'),
+        np,
+        el('div', { style: 'display:flex;gap:12px;flex-wrap:wrap' },
+          el('button', { class: 'send', style: 'align-self:auto', onClick: async function () {
+            var v = np.value;
+            if (v.length < 4) { flash('setup', 'Mật khẩu cần ít nhất 4 ký tự.'); return; }
+            try { await setPassword(v); flash('setup', 'Đã đổi mật khẩu ✓'); } catch (e) { flash('setup', 'Chưa đổi được mật khẩu.'); }
+          } }, 'Đổi mật khẩu'),
+          el('button', { class: 'send', style: 'align-self:auto;background:#fff', onClick: function () { S.teacher = false; render(); } }, 'Khóa lại'))));
+  }
+  async function saveSetup() {
+    var old = groups();
+    var ng = S.setup.map(function (sg, i) {
+      var names = lines(sg.text);
+      var oldM = (old[i] && old[i].members) || [];
+      var used = {};
+      var ids = names.map(function () { return null; });
+      names.forEach(function (n, k) {
+        var f = oldM.filter(function (om) { return om.name === n && !used[om.id]; })[0];
+        if (f) { used[f.id] = true; ids[k] = f.id; }
+      });
+      names.forEach(function (n, k) {
+        if (ids[k]) return;
+        var om = oldM[k];
+        if (om && !used[om.id] && names.indexOf(om.name) < 0) { used[om.id] = true; ids[k] = om.id; }
+      });
+      names.forEach(function (n, k) {
+        if (!ids[k]) ids[k] = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + k;
+      });
+      return { id: 'g' + (i + 1), name: (sg.name || '').trim() || ('Nhóm ' + (i + 1)), members: names.map(function (n, k) { return { id: ids[k], name: n }; }) };
+    });
+    if (ng.length < 2) { flash('setup', 'Cần ít nhất 2 nhóm.'); return; }
+    for (var i = 0; i < ng.length; i++) if (!ng[i].members.length) { flash('setup', 'Mỗi nhóm cần ít nhất 1 thành viên (' + ng[i].name + ' đang trống).'); return; }
+    try {
+      var cfg = { groups: ng, updatedAt: Date.now() };
+      await save('config/main', cfg);
+      S.cfg = cfg;
+      S.setup = ng.map(function (g) { return { name: g.name, text: g.members.map(function (m) { return m.name; }).join('\n') }; });
+      flash('setup', 'Đã lưu thiết lập lớp ✓');
+    } catch (e) { flash('setup', 'Chưa lưu được, bạn thử lại nhé.'); }
+  }
+
+  /* ---------- start ---------- */
+  try { S.me = localStorage.getItem('duv_me'); } catch (e) { S.me = null; }
+  route();
+
+  (async function init() {
+    var timer = setTimeout(function () { if (!S.db) { render(); } }, 10000);
+    try {
+      var user = await claude.use('user');
+      if (user) { try { S.owner = !!(await user.isOwner()); } catch (e) { S.owner = false; } }
+      S.db = await claude.use('db');
+    } catch (e) { S.db = null; }
+    clearTimeout(timer);
+    render();
+    if (!S.db) return;
+    watch(S.db.doc('config/main'), function (s) {
+      S.cfg = docExists(s) ? docData(s) : null; S.loaded.config = true;
+      if (S.me && S.cfg && !findMember(S.me)) { S.me = null; }
+      render();
+    });
+    watch(S.db.doc('config/auth'), function (s) { S.auth = docExists(s) ? docData(s) : null; S.loaded.auth = true; render(); });
+    watch(S.db.collection('avatars'), function (q) { S.avatars = toMap(q); render(); });
+    watch(S.db.collection('submissions'), function (q) { S.subs = toMap(q); render(); });
+    watch(S.db.collection('votes'), function (q) { S.votes = toMap(q); render(); });
+    watch(S.db.collection('comments'), function (q) { S.comments = toMap(q); render(); });
+  })();
+})();
+</script>
+</body>
+</html>
